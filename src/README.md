@@ -6,6 +6,8 @@ A super simple FastAPI application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- View active announcements in the homepage banner
+- Manage announcements (create, edit, delete) when signed in as staff
 
 ## Getting Started
 
@@ -31,6 +33,11 @@ A super simple FastAPI application that allows students to view and sign up for 
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
 | POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| GET    | `/announcements`                                                  | Get active announcements for public display                         |
+| GET    | `/announcements/manage?teacher_username=mrodriguez`              | Get all announcements for authenticated management                  |
+| POST   | `/announcements?teacher_username=mrodriguez`                     | Create a new announcement (message, expiration_date, start_date?)   |
+| PUT    | `/announcements/{announcement_id}?teacher_username=mrodriguez`   | Update an existing announcement                                     |
+| DELETE | `/announcements/{announcement_id}?teacher_username=mrodriguez`   | Delete an announcement                                              |
 
 ## Data Model
 
