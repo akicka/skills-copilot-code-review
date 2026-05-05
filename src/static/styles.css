@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
 /* Color palette */
 :root {
   /* Primary colors */
@@ -30,23 +32,30 @@
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+
+  /* Typography */
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.4;
   color: var(--text-primary);
   max-width: 1200px;
   margin: 0 auto;
   padding: 12px;
-  background-color: var(--background);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 111, 0, 0.08), transparent 35%),
+    radial-gradient(circle at 90% 0%, rgba(26, 35, 126, 0.1), transparent 30%),
+    var(--background);
   font-size: 0.9rem;
 }
 
@@ -67,10 +76,12 @@ header {
 header h1 {
   margin-bottom: 5px;
   font-size: 1.6rem;
+  font-family: var(--font-heading);
 }
 
 header h2 {
   font-size: 1.2rem;
+  font-weight: 600;
 }
 
 main {
@@ -630,6 +641,15 @@ footer {
   gap: 10px;
 }
 
+#manage-announcements-button {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+#manage-announcements-button:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
 #display-name {
   margin-right: 5px;
   font-weight: 500;
@@ -666,10 +686,182 @@ footer {
 }
 
 .announcement-banner {
-  background-color: #4caf50;
-  color: white;
-  text-align: center;
-  padding: 15px;
-  font-weight: bold;
+  background: linear-gradient(90deg, #10336d, #1a237e 40%, #3247ad 100%);
+  color: #ffffff;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(16, 51, 109, 0.22);
+}
+
+.announcement-banner-title {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-bottom: 8px;
+}
+
+.announcement-banner-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.announcement-chip {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+  flex: 1 1 220px;
+}
+
+.announcement-chip p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.announcement-chip-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.announcements-modal-content {
+  width: 94%;
+  max-width: 780px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.modal-help-text {
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.announcement-form {
+  background-color: #f7f9ff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.announcement-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.announcement-form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.secondary-button {
+  background-color: #e8edf7;
+  color: #1f2a44;
+}
+
+.secondary-button:hover {
+  background-color: #d8dfed;
+}
+
+.announcement-list-panel h4 {
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.announcement-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.announcement-item-message {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.announcement-item-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.announcement-item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.announcement-delete {
+  background-color: var(--error);
+}
+
+.announcement-delete:hover {
+  background-color: #b01f1f;
+}
+
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  #user-status {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #user-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .announcement-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-item {
+    flex-direction: column;
+  }
 }
 
